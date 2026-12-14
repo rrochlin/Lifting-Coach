@@ -1730,6 +1730,21 @@ Text from every round is now kept.
 Deployed before the infrastructure, the coach still answers, with the log
 tools simply not offered.
 
+**The plan, too (#27, 2026-12-14)** — `server/plan_tools.py`, run by the same
+reader so it shares the staleness line and the schema check:
+`training_plan` lists the blocks, which is current, and week by week how many
+programmed days were trained or skipped, ending on the last trained day —
+"where did I leave off?" — plus the goal maxes. `plan_week` renders one or two
+weeks' prescriptions (10,000 characters at most; a week of the owner's six-day
+program is ~4,300) with **each percentage beside the weight the phone would
+show**: `LoadPrescription.resolvedWeight`'s max × percent, rounded half away
+from zero to 5 lb / 2.5 kg. Trained days also show what was logged on them.
+A day counts as trained when a finished workout started on it **in the
+lifter's time zone** — the planner's `BlockCompletion` join; a UTC date join
+would put a 6 pm Pacific session on the next day. `tests/program_fixture.py`
+loads the real `Block1.json` the way `ProgramLoader` does, so these are tested
+against the program that's actually on the phone.
+
 **Still to come in 2.3:** drafts (the coach proposing a program the lifter
 reviews and accepts — Roadmap 2.3), and threads tied to a block or workout
 (§13.6's `subject`).

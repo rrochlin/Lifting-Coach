@@ -29,6 +29,8 @@ from dataclasses import dataclass
 from typing import Any, Callable
 from zoneinfo import ZoneInfo
 
+from . import plan_tools
+
 #: Upper bound on any one answer, in characters. A tool that would say more
 #: says how much it left out.
 OUTPUT_LIMIT = 6000
@@ -107,6 +109,10 @@ TOOLS: list[dict[str, Any]] = [
     },
 ]
 
+#: The plan tools (`plan_tools`) read the same snapshot through the same
+#: reader, so they share its staleness line and its schema check.
+TOOLS += plan_tools.TOOLS
+
 NAMES = frozenset(tool["name"] for tool in TOOLS)
 
 
@@ -126,6 +132,8 @@ class LogReader:
         except (KeyError, ValueError):
             self._zone = datetime.UTC
         self._connection: sqlite3.Connection | None = None
+        #: The current moment, for tests; the real clock otherwise.
+        self.now: datetime.datetime | None = None
 
     def close(self) -> None:
         if self._connection is not None:
@@ -154,7 +162,10 @@ class LogReader:
             return f"Couldn't read the log: {error}.", True
         if body is None:
             return f"Unknown tool {name!r}.", True
-        return self._bounded(f"Log as of {self._local(self._snapshot.uploaded_at, with_time=True)}.\n\n{body}"), False
+        limit = plan_tools.OUTPUT_LIMIT if name in plan_tools.NAMES else OUTPUT_LIMIT
+        return self._bounded(
+            f"Log as of {self._local(self._snapshot.uploaded_at, with_time=True)}.\n\n{body}", limit
+        ), False
 
     # ── Queries ──────────────────────────────────────────────────────────────
 
@@ -341,6 +352,43 @@ class LogReader:
                 f"{', planned to end ' + self._local(block['endDate']) if block['endDate'] else ''}; "
                 f"{days} programmed days, {trained} trained.")
 
+    # ── The plan ─────────────────────────────────────────────────────────────
+
+    @property
+    def _plan(self) -> plan_tools.PlanTools:
+        return plan_tools.PlanTools(self._db, self._local_date, self._today(), self._logged_on)
+
+    def _training_plan(self, args: dict[str, Any]) -> str:
+        return self._plan.training_plan(args)
+
+    def _plan_week(self, args: dict[str, Any]) -> str:
+        return self._plan.plan_week(args)
+
+    def _today(self) -> datetime.date:
+        return (self.now or datetime.datetime.now(datetime.UTC)).astimezone(self._zone).date()
+
+    def _local_date(self, stored: Any) -> datetime.date | None:
+        moment = _parse(stored)
+        return moment.astimezone(self._zone).date() if moment else None
+
+    def _logged_on(self, day: datetime.date) -> list[tuple[str, str]]:
+        """Every lift of the finished workouts that started on `day`, local."""
+        start = datetime.datetime.combine(day, datetime.time(), self._zone).astimezone(datetime.UTC)
+        end = datetime.datetime.combine(day + datetime.timedelta(days=1), datetime.time(), self._zone).astimezone(datetime.UTC)
+        fmt = "%Y-%m-%d %H:%M:%S.000"
+        out = []
+        for workout in self._db.execute(
+            "SELECT id FROM workout WHERE endTime IS NOT NULL AND startTime >= ? AND startTime < ? ORDER BY startTime",
+            (start.strftime(fmt), end.strftime(fmt)),
+        ):
+            for exercise in self._db.execute(
+                "SELECT DISTINCT we.exerciseId, COALESCE(we.variant, e.name) AS name FROM workoutExercise we "
+                "JOIN exercise e ON e.id = we.exerciseId WHERE we.workoutId = ? ORDER BY we.groupIndex, we.position",
+                (workout["id"],),
+            ):
+                out.append((exercise["name"], self._sets(workout["id"], exercise["exerciseId"]) or "no completed sets"))
+        return out
+
     # ── Formatting ───────────────────────────────────────────────────────────
 
     def _local(self, stored: Any, with_time: bool = False) -> str:
@@ -354,11 +402,12 @@ class LogReader:
     def _weight(value: Any, unit: Any) -> str:
         return f"{_number(value)} {unit or 'lb'}"
 
-    def _bounded(self, text: str) -> str:
-        if len(text) <= OUTPUT_LIMIT:
+    @staticmethod
+    def _bounded(text: str, limit: int = OUTPUT_LIMIT) -> str:
+        if len(text) <= limit:
             return text
-        cut = text[:OUTPUT_LIMIT].rsplit("\n", 1)[0]
-        return cut + f"\n… (cut off; {len(text) - len(cut)} more characters — ask for fewer sessions)"
+        cut = text[:limit].rsplit("\n", 1)[0]
+        return cut + f"\n… (cut off; {len(text) - len(cut)} more characters — ask for less: fewer sessions or weeks)"
 
 
 def _set_text(s: sqlite3.Row) -> str:
