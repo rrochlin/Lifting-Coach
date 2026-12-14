@@ -328,6 +328,7 @@ class DynamoReplyStore:
         return Reply(
             id=str(item["replyId"]), text=str(item["text"]), created_at=str(item["createdAt"]),
             memory=tuple(json.loads(str(item.get("memory") or "[]"))),
+            proposal=json.loads(str(item["proposal"])) if item.get("proposal") else None,
         )
 
     def put(self, subject: str, message_id: str, reply: Any, expires_at: int) -> None:
@@ -344,6 +345,11 @@ class DynamoReplyStore:
                 # profile changes, which the phone applies only once.
                 "memory": json.dumps(list(reply.memory)),
                 "expiresAt": Decimal(expires_at),
+                # The same for a proposed block: a re-delivered reply proposes
+                # the same block, with the same id, so accepting it twice
+                # can't make two. A 12-week program is ~100 KB, well inside
+                # DynamoDB's 400 KB item.
+                **({"proposal": json.dumps(reply.proposal, separators=(",", ":"))} if reply.proposal else {}),
             }
         )
 

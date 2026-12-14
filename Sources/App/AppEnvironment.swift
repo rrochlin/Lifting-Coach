@@ -225,6 +225,19 @@ public final class AppEnvironment {
         snapshotDidChange(.lifterUpdated)
     }
 
+    /// Adds the block a coach reply proposed to the plan, starting on
+    /// `startDate` — the lifter's tap on Accept, and the only way a proposal
+    /// becomes a block (Core Tenets §1). Returns the new block's id.
+    @discardableResult
+    public func acceptCoachProposal(on messageID: String, startDate: Date) throws -> UUID {
+        guard let user = currentUser else { throw CoachStore.ProposalError.notFound }
+        let block = try coach.acceptProposal(on: messageID, userID: user.id, startDate: startDate)
+        // A proposal may set goal maxes, and every %-of-goal weight reads them.
+        reloadUser()
+        snapshotDidChange(.planSaved)
+        return block
+    }
+
     /// Re-reads the lifter after their metrics change, so a newly recorded 1RM
     /// is reflected the next time a plan resolves a `%1RM` prescription.
     public func reloadUser() {

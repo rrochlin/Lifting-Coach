@@ -31,12 +31,18 @@ public actor CoachOutbox {
         public var createdAt: Date
         /// What the coach changed in the lifter profile (INFRA-SPEC §13.7).
         public var memoryChanges: [CoachMemoryChange]
+        /// A block the coach proposed in this reply (Roadmap 2.3).
+        public var proposal: CoachProposal?
 
-        public init(id: String, text: String, createdAt: Date, memoryChanges: [CoachMemoryChange] = []) {
+        public init(
+            id: String, text: String, createdAt: Date, memoryChanges: [CoachMemoryChange] = [],
+            proposal: CoachProposal? = nil
+        ) {
             self.id = id
             self.text = text
             self.createdAt = createdAt
             self.memoryChanges = memoryChanges
+            self.proposal = proposal
         }
     }
 
@@ -127,7 +133,8 @@ public actor CoachOutbox {
                 try store.deliver(
                     reply: CoachMessage(
                         id: reply.id, role: .coach, text: reply.text, createdAt: reply.createdAt,
-                        inReplyTo: message.id, memoryChanges: reply.memoryChanges
+                        inReplyTo: message.id, memoryChanges: reply.memoryChanges,
+                        proposal: reply.proposal
                     ),
                     answering: message.id
                 )

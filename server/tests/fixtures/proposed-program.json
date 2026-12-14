@@ -1,0 +1,2394 @@
+{
+ "days": [
+  {
+   "dayOfWeek": 1,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Bench_Press_-_Medium_Grip",
+      "notes": "Top set",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 4,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.8
+        },
+        "reps": 4,
+        "type": "working"
+       }
+      ],
+      "variant": "Bench press — heavy (paused, comp grip)"
+     }
+    ],
+    [
+     {
+      "exercise": "Barbell_Bench_Press_-_Medium_Grip",
+      "notes": "RPE 8 cap",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 3,
+        "load": {
+         "kind": "percentOfAchieved",
+         "value": 0.8
+        },
+        "reps": 4,
+        "type": "working"
+       }
+      ],
+      "variant": "Bench — back-off (paused)"
+     }
+    ],
+    [
+     {
+      "exercise": "Barbell_Squat",
+      "notes": "comp stance",
+      "rpe": 7.5,
+      "sets": [
+       {
+        "count": 4,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.705
+        },
+        "reps": 4,
+        "type": "working"
+       }
+      ],
+      "variant": "Squat — volume (comp stance)"
+     }
+    ],
+    [
+     {
+      "openChoice": "slot-triceps",
+      "rpe": 9.5,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ],
+      "variant": "Triceps (overhead ext / pushdown)"
+     }
+    ]
+   ],
+   "label": "Week 1 Mon - Bench+Squat",
+   "week": 1
+  },
+  {
+   "dayOfWeek": 2,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Deadlift",
+      "notes": "top set",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 5,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.8
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Deadlift — heavy (straight bar)"
+     }
+    ],
+    [
+     {
+      "exercise": "Deficit_Deadlift",
+      "notes": "off-floor strength",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 3,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.7
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Deficit DL (1.5\")"
+     }
+    ],
+    [
+     {
+      "exercise": "Romanian_Deadlift",
+      "notes": "posterior chain",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 8,
+        "type": "working"
+       }
+      ],
+      "variant": "RDL"
+     }
+    ],
+    [
+     {
+      "notes": "upper back; keeps bar tight off floor",
+      "openChoice": "slot-row",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 4,
+        "reps": 10,
+        "type": "working"
+       }
+      ],
+      "variant": "Chest-supported row (or seal row)"
+     }
+    ]
+   ],
+   "label": "Week 1 Tue - Deadlift",
+   "week": 1
+  },
+  {
+   "dayOfWeek": 3,
+   "exercises": [
+    [
+     {
+      "notes": "keep it — mid-week disc offload",
+      "openChoice": "slot-cardio",
+      "sets": [],
+      "variant": "Walk with wife (recovery)"
+     }
+    ]
+   ],
+   "label": "Week 1 Wed - Walk (recovery)",
+   "week": 1
+  },
+  {
+   "dayOfWeek": 4,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Bench_Press_-_Medium_Grip",
+      "notes": "Feet-up Larsen (see wk5 note). Progress off wk5 calibration.",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 4,
+        "load": {
+         "kind": "absolute",
+         "unit": "lb",
+         "value": 265.0
+        },
+        "reps": 4,
+        "type": "working"
+       }
+      ],
+      "variant": "Bench volume — Larsen press (no leg drive)"
+     }
+    ],
+    [
+     {
+      "exercise": "Standing_Military_Press",
+      "rpe": 8.5,
+      "sets": [
+       {
+        "count": 4,
+        "load": {
+         "kind": "absolute",
+         "unit": "lb",
+         "value": 165.0
+        },
+        "reps": 6,
+        "type": "working"
+       }
+      ],
+      "variant": "Overhead press (standing, to chest)"
+     }
+    ],
+    [
+     {
+      "exercise": "Close-Grip_Barbell_Bench_Press",
+      "rpe": 7.5,
+      "sets": [
+       {
+        "count": 5,
+        "load": {
+         "kind": "absolute",
+         "unit": "lb",
+         "value": 305.0
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Close-grip bench (straight bar, shoulder-width)"
+     }
+    ],
+    [
+     {
+      "notes": "compound press, 3+ RIR - do NOT approach failure on light day",
+      "openChoice": "slot-incline-press",
+      "rpe": 7.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 10,
+        "type": "working"
+       }
+      ],
+      "variant": "Incline press (BB or DB)"
+     }
+    ],
+    [
+     {
+      "notes": "back + shoulder health",
+      "openChoice": "slot-upper-back",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ]
+     },
+     {
+      "notes": "back + shoulder health",
+      "openChoice": "slot-rear-delts",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ]
+     }
+    ]
+   ],
+   "label": "Week 1 Thu - Press day (all volume)",
+   "week": 1
+  },
+  {
+   "dayOfWeek": 5,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Deadlift",
+      "notes": "explosive; 60-90s rest",
+      "rpe": 7.0,
+      "sets": [
+       {
+        "count": 6,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.75
+        },
+        "reps": 2,
+        "type": "working"
+       }
+      ],
+      "variant": "Deadlift — speed from floor (straight bar)"
+     }
+    ],
+    [
+     {
+      "exercise": "Barbell_Squat",
+      "notes": "paused/speed",
+      "rpe": 7.0,
+      "sets": [
+       {
+        "count": 3,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.65
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Squat — paused (2s, comp stance)"
+     }
+    ],
+    [
+     {
+      "exerciseId": 950,
+      "notes": "feet low & close = quad-dominant; full depth, controlled eccentric",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 8,
+        "type": "working"
+       }
+      ]
+     }
+    ]
+   ],
+   "label": "Week 1 Fri - Speed/hack",
+   "week": 1
+  },
+  {
+   "dayOfWeek": 7,
+   "exercises": [
+    [
+     {
+      "exercise": "Weighted_Pull_Ups",
+      "notes": "upper back",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 4,
+        "reps": 8,
+        "type": "working"
+       }
+      ],
+      "variant": "Pull-ups (weighted if easy)"
+     }
+    ],
+    [
+     {
+      "notes": "arms / pressing support",
+      "openChoice": "slot-triceps",
+      "rpe": 9.5,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ]
+     },
+     {
+      "notes": "arms / pressing support",
+      "openChoice": "slot-biceps",
+      "rpe": 9.5,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "openChoice": "slot-core",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ],
+      "variant": "Core (ab wheel / hanging leg raise)"
+     }
+    ]
+   ],
+   "label": "Week 1 Sun - Back/arms/core",
+   "week": 1
+  },
+  {
+   "dayOfWeek": 1,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Bench_Press_-_Medium_Grip",
+      "notes": "Top set",
+      "rpe": 8.5,
+      "sets": [
+       {
+        "count": 4,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.825
+        },
+        "reps": 4,
+        "type": "working"
+       }
+      ],
+      "variant": "Bench press — heavy (paused, comp grip)"
+     }
+    ],
+    [
+     {
+      "exercise": "Barbell_Bench_Press_-_Medium_Grip",
+      "notes": "RPE 8 cap",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 2,
+        "load": {
+         "kind": "percentOfAchieved",
+         "value": 0.8
+        },
+        "reps": 4,
+        "type": "working"
+       }
+      ],
+      "variant": "Bench — back-off (paused)"
+     }
+    ],
+    [
+     {
+      "exercise": "Barbell_Squat",
+      "notes": "top of meso",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 4,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.73
+        },
+        "reps": 4,
+        "type": "working"
+       }
+      ],
+      "variant": "Squat — volume (comp stance)"
+     }
+    ],
+    [
+     {
+      "openChoice": "slot-triceps",
+      "rpe": 9.5,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ],
+      "variant": "Triceps (overhead ext / pushdown)"
+     }
+    ]
+   ],
+   "label": "Week 2 Mon - Bench+Squat",
+   "week": 2
+  },
+  {
+   "dayOfWeek": 2,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Deadlift",
+      "notes": "top set",
+      "rpe": 8.5,
+      "sets": [
+       {
+        "count": 4,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.85
+        },
+        "reps": 2,
+        "type": "working"
+       }
+      ],
+      "variant": "Deadlift — heavy (straight bar)"
+     }
+    ],
+    [
+     {
+      "exercise": "Barbell_Deadlift",
+      "notes": "off-floor strength",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 3,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.75
+        },
+        "reps": 2,
+        "type": "working"
+       }
+      ],
+      "variant": "Paused DL (below knee)"
+     }
+    ],
+    [
+     {
+      "exercise": "Romanian_Deadlift",
+      "notes": "posterior chain",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 8,
+        "type": "working"
+       }
+      ],
+      "variant": "RDL"
+     }
+    ],
+    [
+     {
+      "notes": "upper back; keeps bar tight off floor",
+      "openChoice": "slot-row",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 4,
+        "reps": 10,
+        "type": "working"
+       }
+      ],
+      "variant": "Chest-supported row (or seal row)"
+     }
+    ]
+   ],
+   "label": "Week 2 Tue - Deadlift",
+   "week": 2
+  },
+  {
+   "dayOfWeek": 3,
+   "exercises": [
+    [
+     {
+      "notes": "keep it — mid-week disc offload",
+      "openChoice": "slot-cardio",
+      "sets": [],
+      "variant": "Walk with wife (recovery)"
+     }
+    ]
+   ],
+   "label": "Week 2 Wed - Walk (recovery)",
+   "week": 2
+  },
+  {
+   "dayOfWeek": 4,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Bench_Press_-_Medium_Grip",
+      "notes": "Feet-up Larsen (see wk5 note). Progress off wk5 calibration.",
+      "rpe": 8.5,
+      "sets": [
+       {
+        "count": 4,
+        "load": {
+         "kind": "absolute",
+         "unit": "lb",
+         "value": 270.0
+        },
+        "reps": 4,
+        "type": "working"
+       }
+      ],
+      "variant": "Bench volume — Larsen press (no leg drive)"
+     }
+    ],
+    [
+     {
+      "exercise": "Standing_Military_Press",
+      "notes": "top of meso",
+      "rpe": 8.5,
+      "sets": [
+       {
+        "count": 4,
+        "load": {
+         "kind": "absolute",
+         "unit": "lb",
+         "value": 170.0
+        },
+        "reps": 6,
+        "type": "working"
+       }
+      ],
+      "variant": "Overhead press (standing, to chest)"
+     }
+    ],
+    [
+     {
+      "exercise": "Close-Grip_Barbell_Bench_Press",
+      "notes": "top of meso",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 5,
+        "load": {
+         "kind": "absolute",
+         "unit": "lb",
+         "value": 315.0
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Close-grip bench (straight bar, shoulder-width)"
+     }
+    ],
+    [
+     {
+      "notes": "compound press, 3+ RIR - do NOT approach failure on light day",
+      "openChoice": "slot-incline-press",
+      "rpe": 7.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 10,
+        "type": "working"
+       }
+      ],
+      "variant": "Incline press (BB or DB)"
+     }
+    ],
+    [
+     {
+      "notes": "back + shoulder health",
+      "openChoice": "slot-upper-back",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ]
+     },
+     {
+      "notes": "back + shoulder health",
+      "openChoice": "slot-rear-delts",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ]
+     }
+    ]
+   ],
+   "label": "Week 2 Thu - Press day (all volume)",
+   "week": 2
+  },
+  {
+   "dayOfWeek": 5,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Deadlift",
+      "notes": "explosive; 60-90s rest",
+      "rpe": 7.0,
+      "sets": [
+       {
+        "count": 5,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.775
+        },
+        "reps": 2,
+        "type": "working"
+       }
+      ],
+      "variant": "Deadlift — speed from floor (straight bar)"
+     }
+    ],
+    [
+     {
+      "exercise": "Barbell_Squat",
+      "notes": "paused/speed",
+      "rpe": 7.5,
+      "sets": [
+       {
+        "count": 4,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.655
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Squat — paused (2s, comp stance)"
+     }
+    ],
+    [
+     {
+      "exerciseId": 950,
+      "notes": "feet low & close = quad-dominant; full depth, controlled eccentric",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 8,
+        "type": "working"
+       }
+      ]
+     }
+    ]
+   ],
+   "label": "Week 2 Fri - Speed/hack",
+   "week": 2
+  },
+  {
+   "dayOfWeek": 7,
+   "exercises": [
+    [
+     {
+      "exercise": "Weighted_Pull_Ups",
+      "notes": "upper back",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 4,
+        "reps": 8,
+        "type": "working"
+       }
+      ],
+      "variant": "Pull-ups (weighted if easy)"
+     }
+    ],
+    [
+     {
+      "notes": "arms / pressing support",
+      "openChoice": "slot-triceps",
+      "rpe": 9.5,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ]
+     },
+     {
+      "notes": "arms / pressing support",
+      "openChoice": "slot-biceps",
+      "rpe": 9.5,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "openChoice": "slot-core",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ],
+      "variant": "Core (ab wheel / hanging leg raise)"
+     }
+    ]
+   ],
+   "label": "Week 2 Sun - Back/arms/core",
+   "week": 2
+  },
+  {
+   "dayOfWeek": 1,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Bench_Press_-_Medium_Grip",
+      "notes": "Top set",
+      "rpe": 5.0,
+      "sets": [
+       {
+        "count": 3,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.675
+        },
+        "reps": 5,
+        "type": "working"
+       }
+      ],
+      "variant": "Bench press — heavy (paused, comp grip)"
+     }
+    ],
+    [
+     {
+      "exercise": "Barbell_Squat",
+      "notes": "deload",
+      "rpe": 5.0,
+      "sets": [
+       {
+        "count": 2,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.54
+        },
+        "reps": 5,
+        "type": "working"
+       }
+      ],
+      "variant": "Squat — volume (comp stance)"
+     }
+    ]
+   ],
+   "label": "Week 3 Mon - Bench+Squat",
+   "week": 3
+  },
+  {
+   "dayOfWeek": 2,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Deadlift",
+      "notes": "top set",
+      "rpe": 5.0,
+      "sets": [
+       {
+        "count": 2,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.625
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Deadlift — heavy (straight bar)"
+     }
+    ]
+   ],
+   "label": "Week 3 Tue - Deadlift",
+   "week": 3
+  },
+  {
+   "dayOfWeek": 3,
+   "exercises": [
+    [
+     {
+      "notes": "keep it — mid-week disc offload",
+      "openChoice": "slot-cardio",
+      "sets": [],
+      "variant": "Walk with wife (recovery)"
+     }
+    ]
+   ],
+   "label": "Week 3 Wed - Walk (recovery)",
+   "week": 3
+  },
+  {
+   "dayOfWeek": 4,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Bench_Press_-_Medium_Grip",
+      "notes": "deload",
+      "rpe": 6.0,
+      "sets": [
+       {
+        "count": 2,
+        "load": {
+         "kind": "absolute",
+         "unit": "lb",
+         "value": 210.0
+        },
+        "reps": 5,
+        "type": "working"
+       }
+      ],
+      "variant": "Bench volume — light paused bench"
+     }
+    ],
+    [
+     {
+      "exercise": "Close-Grip_Barbell_Bench_Press",
+      "notes": "deload",
+      "rpe": 6.0,
+      "sets": [
+       {
+        "count": 3,
+        "load": {
+         "kind": "absolute",
+         "unit": "lb",
+         "value": 235.0
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Close-grip bench (straight bar, shoulder-width)"
+     }
+    ]
+   ],
+   "label": "Week 3 Thu - Press day (all volume)",
+   "week": 3
+  },
+  {
+   "dayOfWeek": 5,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Deadlift",
+      "notes": "explosive; 60-90s rest",
+      "rpe": 5.0,
+      "sets": [
+       {
+        "count": 4,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.6
+        },
+        "reps": 2,
+        "type": "working"
+       }
+      ],
+      "variant": "Deadlift — speed from floor (straight bar)"
+     }
+    ],
+    [
+     {
+      "exercise": "Barbell_Squat",
+      "notes": "deload",
+      "rpe": 5.0,
+      "sets": [
+       {
+        "count": 2,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.495
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Squat — paused (2s, comp stance)"
+     }
+    ]
+   ],
+   "label": "Week 3 Fri - Speed/hack",
+   "week": 3
+  },
+  {
+   "dayOfWeek": 1,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Bench_Press_-_Medium_Grip",
+      "notes": "Top set",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 3,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.825
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Bench press — heavy (paused, comp grip)"
+     }
+    ],
+    [
+     {
+      "exercise": "Barbell_Bench_Press_-_Medium_Grip",
+      "notes": "RPE 8 cap",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 2,
+        "load": {
+         "kind": "percentOfAchieved",
+         "value": 0.8
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Bench — back-off (paused)"
+     }
+    ],
+    [
+     {
+      "exercise": "Barbell_Squat",
+      "notes": "intensification",
+      "rpe": 7.0,
+      "sets": [
+       {
+        "count": 4,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.71
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Squat — volume (comp stance)"
+     }
+    ],
+    [
+     {
+      "openChoice": "slot-triceps",
+      "rpe": 9.5,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ],
+      "variant": "Triceps (overhead ext / pushdown)"
+     }
+    ]
+   ],
+   "label": "Week 4 Mon - Bench+Squat",
+   "week": 4
+  },
+  {
+   "dayOfWeek": 2,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Deadlift",
+      "notes": "top set",
+      "rpe": 7.5,
+      "sets": [
+       {
+        "count": 4,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.8
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Deadlift — heavy (straight bar)"
+     }
+    ],
+    [
+     {
+      "exercise": "Deficit_Deadlift",
+      "notes": "off-floor strength",
+      "rpe": 7.5,
+      "sets": [
+       {
+        "count": 3,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.7
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Deficit DL (1.5\")"
+     }
+    ],
+    [
+     {
+      "exercise": "Romanian_Deadlift",
+      "notes": "posterior chain",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 8,
+        "type": "working"
+       }
+      ],
+      "variant": "RDL"
+     }
+    ],
+    [
+     {
+      "notes": "upper back; keeps bar tight off floor",
+      "openChoice": "slot-row",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 4,
+        "reps": 10,
+        "type": "working"
+       }
+      ],
+      "variant": "Chest-supported row (or seal row)"
+     }
+    ]
+   ],
+   "label": "Week 4 Tue - Deadlift",
+   "week": 4
+  },
+  {
+   "dayOfWeek": 3,
+   "exercises": [
+    [
+     {
+      "notes": "keep it — mid-week disc offload",
+      "openChoice": "slot-cardio",
+      "sets": [],
+      "variant": "Walk with wife (recovery)"
+     }
+    ]
+   ],
+   "label": "Week 4 Wed - Walk (recovery)",
+   "week": 4
+  },
+  {
+   "dayOfWeek": 4,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Bench_Press_-_Medium_Grip",
+      "notes": "ESTIMATE - calibrate to last-set RPE",
+      "rpe": 7.5,
+      "sets": [
+       {
+        "count": 3,
+        "load": {
+         "kind": "absolute",
+         "unit": "lb",
+         "value": 280.0
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Bench volume — long-pause bench (3s)"
+     }
+    ],
+    [
+     {
+      "exercise": "Standing_Military_Press",
+      "notes": "new rep bracket",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 4,
+        "load": {
+         "kind": "absolute",
+         "unit": "lb",
+         "value": 170.0
+        },
+        "reps": 5,
+        "type": "working"
+       }
+      ],
+      "variant": "Overhead press (standing, to chest)"
+     }
+    ],
+    [
+     {
+      "exercise": "Close-Grip_Barbell_Bench_Press",
+      "notes": "lockout strength press",
+      "rpe": 7.0,
+      "sets": [
+       {
+        "count": 4,
+        "load": {
+         "kind": "absolute",
+         "unit": "lb",
+         "value": 305.0
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Close-grip bench (straight bar, shoulder-width)"
+     }
+    ],
+    [
+     {
+      "notes": "compound press, 3+ RIR - do NOT approach failure on light day",
+      "openChoice": "slot-incline-press",
+      "rpe": 7.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 10,
+        "type": "working"
+       }
+      ],
+      "variant": "Incline press (BB or DB)"
+     }
+    ],
+    [
+     {
+      "notes": "back + shoulder health",
+      "openChoice": "slot-upper-back",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ]
+     },
+     {
+      "notes": "back + shoulder health",
+      "openChoice": "slot-rear-delts",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ]
+     }
+    ]
+   ],
+   "label": "Week 4 Thu - Press day (all volume)",
+   "week": 4
+  },
+  {
+   "dayOfWeek": 5,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Deadlift",
+      "notes": "explosive; 60-90s rest",
+      "rpe": 7.0,
+      "sets": [
+       {
+        "count": 6,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.75
+        },
+        "reps": 2,
+        "type": "working"
+       }
+      ],
+      "variant": "Deadlift — speed from floor (straight bar)"
+     }
+    ],
+    [
+     {
+      "exercise": "Barbell_Squat",
+      "notes": "paused",
+      "rpe": 7.0,
+      "sets": [
+       {
+        "count": 3,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.64
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Squat — paused (2s, comp stance)"
+     }
+    ],
+    [
+     {
+      "exerciseId": 950,
+      "notes": "feet low & close = quad-dominant; full depth, controlled eccentric",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 8,
+        "type": "working"
+       }
+      ]
+     }
+    ]
+   ],
+   "label": "Week 4 Fri - Speed/hack",
+   "week": 4
+  },
+  {
+   "dayOfWeek": 7,
+   "exercises": [
+    [
+     {
+      "exercise": "Weighted_Pull_Ups",
+      "notes": "upper back",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 4,
+        "reps": 8,
+        "type": "working"
+       }
+      ],
+      "variant": "Pull-ups (weighted if easy)"
+     }
+    ],
+    [
+     {
+      "notes": "arms / pressing support",
+      "openChoice": "slot-triceps",
+      "rpe": 9.5,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ]
+     },
+     {
+      "notes": "arms / pressing support",
+      "openChoice": "slot-biceps",
+      "rpe": 9.5,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "openChoice": "slot-core",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ],
+      "variant": "Core (ab wheel / hanging leg raise)"
+     }
+    ]
+   ],
+   "label": "Week 4 Sun - Back/arms/core",
+   "week": 4
+  },
+  {
+   "dayOfWeek": 1,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Bench_Press_-_Medium_Grip",
+      "notes": "Top set",
+      "rpe": 8.5,
+      "sets": [
+       {
+        "count": 2,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.875
+        },
+        "reps": 2,
+        "type": "working"
+       }
+      ],
+      "variant": "Bench press — heavy (paused, comp grip)"
+     }
+    ],
+    [
+     {
+      "exercise": "Barbell_Bench_Press_-_Medium_Grip",
+      "notes": "RPE 8 cap",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 2,
+        "load": {
+         "kind": "percentOfAchieved",
+         "value": 0.8
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Bench — back-off (paused)"
+     }
+    ],
+    [
+     {
+      "exercise": "Barbell_Squat",
+      "notes": "comp stance",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 3,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.755
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Squat — volume (comp stance)"
+     }
+    ],
+    [
+     {
+      "openChoice": "slot-triceps",
+      "rpe": 9.5,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ],
+      "variant": "Triceps (overhead ext / pushdown)"
+     }
+    ]
+   ],
+   "label": "Week 5 Mon - Bench+Squat",
+   "week": 5
+  },
+  {
+   "dayOfWeek": 2,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Deadlift",
+      "notes": "top set",
+      "rpe": 8.5,
+      "sets": [
+       {
+        "count": 3,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.875
+        },
+        "reps": 2,
+        "type": "working"
+       }
+      ],
+      "variant": "Deadlift — heavy (straight bar)"
+     }
+    ],
+    [
+     {
+      "exercise": "Barbell_Deadlift",
+      "notes": "off-floor strength",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 3,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.75
+        },
+        "reps": 2,
+        "type": "working"
+       }
+      ],
+      "variant": "Paused DL (below knee)"
+     }
+    ],
+    [
+     {
+      "exercise": "Romanian_Deadlift",
+      "notes": "posterior chain",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 8,
+        "type": "working"
+       }
+      ],
+      "variant": "RDL"
+     }
+    ],
+    [
+     {
+      "notes": "upper back; keeps bar tight off floor",
+      "openChoice": "slot-row",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 4,
+        "reps": 10,
+        "type": "working"
+       }
+      ],
+      "variant": "Chest-supported row (or seal row)"
+     }
+    ]
+   ],
+   "label": "Week 5 Tue - Deadlift",
+   "week": 5
+  },
+  {
+   "dayOfWeek": 3,
+   "exercises": [
+    [
+     {
+      "notes": "keep it — mid-week disc offload",
+      "openChoice": "slot-cardio",
+      "sets": [],
+      "variant": "Walk with wife (recovery)"
+     }
+    ]
+   ],
+   "label": "Week 5 Wed - Walk (recovery)",
+   "week": 5
+  },
+  {
+   "dayOfWeek": 4,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Bench_Press_-_Medium_Grip",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 3,
+        "load": {
+         "kind": "absolute",
+         "unit": "lb",
+         "value": 290.0
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Bench volume — long-pause bench (3s)"
+     }
+    ],
+    [
+     {
+      "exercise": "Standing_Military_Press",
+      "rpe": 8.5,
+      "sets": [
+       {
+        "count": 4,
+        "load": {
+         "kind": "absolute",
+         "unit": "lb",
+         "value": 175.0
+        },
+        "reps": 5,
+        "type": "working"
+       }
+      ],
+      "variant": "Overhead press (standing, to chest)"
+     }
+    ],
+    [
+     {
+      "exercise": "Close-Grip_Barbell_Bench_Press",
+      "rpe": 7.5,
+      "sets": [
+       {
+        "count": 4,
+        "load": {
+         "kind": "absolute",
+         "unit": "lb",
+         "value": 315.0
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Close-grip bench (straight bar, shoulder-width)"
+     }
+    ],
+    [
+     {
+      "notes": "compound press, 3+ RIR - do NOT approach failure on light day",
+      "openChoice": "slot-incline-press",
+      "rpe": 7.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 10,
+        "type": "working"
+       }
+      ],
+      "variant": "Incline press (BB or DB)"
+     }
+    ],
+    [
+     {
+      "notes": "back + shoulder health",
+      "openChoice": "slot-upper-back",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ]
+     },
+     {
+      "notes": "back + shoulder health",
+      "openChoice": "slot-rear-delts",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ]
+     }
+    ]
+   ],
+   "label": "Week 5 Thu - Press day (all volume)",
+   "week": 5
+  },
+  {
+   "dayOfWeek": 5,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Deadlift",
+      "notes": "explosive; 60-90s rest",
+      "rpe": 7.0,
+      "sets": [
+       {
+        "count": 5,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.775
+        },
+        "reps": 2,
+        "type": "working"
+       }
+      ],
+      "variant": "Deadlift — speed from floor (straight bar)"
+     }
+    ],
+    [
+     {
+      "exercise": "Barbell_Squat",
+      "notes": "paused/speed",
+      "rpe": 7.5,
+      "sets": [
+       {
+        "count": 3,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.675
+        },
+        "reps": 2,
+        "type": "working"
+       }
+      ],
+      "variant": "Squat — paused (2s, comp stance)"
+     }
+    ],
+    [
+     {
+      "exerciseId": 950,
+      "notes": "feet low & close = quad-dominant; full depth, controlled eccentric",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 8,
+        "type": "working"
+       }
+      ]
+     }
+    ]
+   ],
+   "label": "Week 5 Fri - Speed/hack",
+   "week": 5
+  },
+  {
+   "dayOfWeek": 7,
+   "exercises": [
+    [
+     {
+      "exercise": "Weighted_Pull_Ups",
+      "notes": "upper back",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 4,
+        "reps": 8,
+        "type": "working"
+       }
+      ],
+      "variant": "Pull-ups (weighted if easy)"
+     }
+    ],
+    [
+     {
+      "notes": "arms / pressing support",
+      "openChoice": "slot-triceps",
+      "rpe": 9.5,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ]
+     },
+     {
+      "notes": "arms / pressing support",
+      "openChoice": "slot-biceps",
+      "rpe": 9.5,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "openChoice": "slot-core",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ],
+      "variant": "Core (ab wheel / hanging leg raise)"
+     }
+    ]
+   ],
+   "label": "Week 5 Sun - Back/arms/core",
+   "week": 5
+  },
+  {
+   "dayOfWeek": 1,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Bench_Press_-_Medium_Grip",
+      "notes": "Top set",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 1,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.925
+        },
+        "reps": 1,
+        "type": "working"
+       }
+      ],
+      "variant": "Bench press — heavy (paused, comp grip)"
+     }
+    ],
+    [
+     {
+      "exercise": "Barbell_Bench_Press_-_Medium_Grip",
+      "notes": "RPE 8 cap",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 1,
+        "load": {
+         "kind": "percentOfAchieved",
+         "value": 0.8
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Bench — back-off (paused)"
+     }
+    ],
+    [
+     {
+      "exercise": "Barbell_Squat",
+      "notes": "confirmation single ~460 @ RPE8 (NOT a PR attempt)",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 1,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.835
+        },
+        "reps": 1,
+        "type": "working"
+       }
+      ],
+      "variant": "Squat — volume (comp stance)"
+     }
+    ],
+    [
+     {
+      "openChoice": "slot-triceps",
+      "rpe": 9.5,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ],
+      "variant": "Triceps (overhead ext / pushdown)"
+     }
+    ]
+   ],
+   "label": "Week 6 Mon - Bench+Squat",
+   "week": 6
+  },
+  {
+   "dayOfWeek": 2,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Deadlift",
+      "notes": "confirmation single ~525 @ RPE9 (NOT a PR) — confirms completed 545",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 1,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.945
+        },
+        "reps": 1,
+        "type": "working"
+       }
+      ],
+      "variant": "Deadlift — heavy (straight bar)"
+     }
+    ],
+    [
+     {
+      "exercise": "Romanian_Deadlift",
+      "notes": "posterior chain",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 8,
+        "type": "working"
+       }
+      ],
+      "variant": "RDL"
+     }
+    ],
+    [
+     {
+      "notes": "upper back; keeps bar tight off floor",
+      "openChoice": "slot-row",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 4,
+        "reps": 10,
+        "type": "working"
+       }
+      ],
+      "variant": "Chest-supported row (or seal row)"
+     }
+    ]
+   ],
+   "label": "Week 6 Tue - Deadlift",
+   "week": 6
+  },
+  {
+   "dayOfWeek": 3,
+   "exercises": [
+    [
+     {
+      "notes": "keep it — mid-week disc offload",
+      "openChoice": "slot-cardio",
+      "sets": [],
+      "variant": "Walk with wife (recovery)"
+     }
+    ]
+   ],
+   "label": "Week 6 Wed - Walk (recovery)",
+   "week": 6
+  },
+  {
+   "dayOfWeek": 4,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Bench_Press_-_Medium_Grip",
+      "notes": "top of meso",
+      "rpe": 8.5,
+      "sets": [
+       {
+        "count": 3,
+        "load": {
+         "kind": "absolute",
+         "unit": "lb",
+         "value": 295.0
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Bench volume — long-pause bench (3s)"
+     }
+    ],
+    [
+     {
+      "exercise": "Standing_Military_Press",
+      "notes": "end target ~180x5 (e1RM ~210) = your 205-215 estimate",
+      "rpe": 8.5,
+      "sets": [
+       {
+        "count": 4,
+        "load": {
+         "kind": "absolute",
+         "unit": "lb",
+         "value": 180.0
+        },
+        "reps": 5,
+        "type": "working"
+       }
+      ],
+      "variant": "Overhead press (standing, to chest)"
+     }
+    ],
+    [
+     {
+      "exercise": "Close-Grip_Barbell_Bench_Press",
+      "notes": "end target ~325x3",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 4,
+        "load": {
+         "kind": "absolute",
+         "unit": "lb",
+         "value": 325.0
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Close-grip bench (straight bar, shoulder-width)"
+     }
+    ],
+    [
+     {
+      "notes": "compound press, 3+ RIR - do NOT approach failure on light day",
+      "openChoice": "slot-incline-press",
+      "rpe": 7.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 10,
+        "type": "working"
+       }
+      ],
+      "variant": "Incline press (BB or DB)"
+     }
+    ],
+    [
+     {
+      "notes": "back + shoulder health",
+      "openChoice": "slot-upper-back",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ]
+     },
+     {
+      "notes": "back + shoulder health",
+      "openChoice": "slot-rear-delts",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ]
+     }
+    ]
+   ],
+   "label": "Week 6 Thu - Press day (all volume)",
+   "week": 6
+  },
+  {
+   "dayOfWeek": 5,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Deadlift",
+      "notes": "explosive; 60-90s rest",
+      "rpe": 6.0,
+      "sets": [
+       {
+        "count": 5,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.7
+        },
+        "reps": 2,
+        "type": "working"
+       }
+      ],
+      "variant": "Deadlift — speed from floor (straight bar)"
+     }
+    ],
+    [
+     {
+      "exercise": "Barbell_Squat",
+      "notes": "light before Mon confirmation",
+      "rpe": 6.0,
+      "sets": [
+       {
+        "count": 3,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.585
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Squat — paused (2s, comp stance)"
+     }
+    ],
+    [
+     {
+      "exerciseId": 950,
+      "notes": "feet low & close = quad-dominant; full depth, controlled eccentric",
+      "rpe": 8.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 8,
+        "type": "working"
+       }
+      ]
+     }
+    ]
+   ],
+   "label": "Week 6 Fri - Speed/hack",
+   "week": 6
+  },
+  {
+   "dayOfWeek": 7,
+   "exercises": [
+    [
+     {
+      "exercise": "Weighted_Pull_Ups",
+      "notes": "upper back",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 4,
+        "reps": 8,
+        "type": "working"
+       }
+      ],
+      "variant": "Pull-ups (weighted if easy)"
+     }
+    ],
+    [
+     {
+      "notes": "arms / pressing support",
+      "openChoice": "slot-triceps",
+      "rpe": 9.5,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ]
+     },
+     {
+      "notes": "arms / pressing support",
+      "openChoice": "slot-biceps",
+      "rpe": 9.5,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "openChoice": "slot-core",
+      "rpe": 9.0,
+      "sets": [
+       {
+        "count": 3,
+        "reps": 12,
+        "type": "working"
+       }
+      ],
+      "variant": "Core (ab wheel / hanging leg raise)"
+     }
+    ]
+   ],
+   "label": "Week 6 Sun - Back/arms/core",
+   "week": 6
+  },
+  {
+   "dayOfWeek": 1,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Bench_Press_-_Medium_Grip",
+      "notes": "Top set",
+      "rpe": 5.0,
+      "sets": [
+       {
+        "count": 3,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.6
+        },
+        "reps": 5,
+        "type": "working"
+       }
+      ],
+      "variant": "Bench press — heavy (paused, comp grip)"
+     }
+    ],
+    [
+     {
+      "exercise": "Barbell_Squat",
+      "notes": "deload",
+      "rpe": 5.0,
+      "sets": [
+       {
+        "count": 2,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.495
+        },
+        "reps": 5,
+        "type": "working"
+       }
+      ],
+      "variant": "Squat — volume (comp stance)"
+     }
+    ]
+   ],
+   "label": "Week 7 Mon - Bench+Squat",
+   "week": 7
+  },
+  {
+   "dayOfWeek": 2,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Deadlift",
+      "notes": "top set",
+      "rpe": 5.0,
+      "sets": [
+       {
+        "count": 2,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.575
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Deadlift — heavy (straight bar)"
+     }
+    ]
+   ],
+   "label": "Week 7 Tue - Deadlift",
+   "week": 7
+  },
+  {
+   "dayOfWeek": 3,
+   "exercises": [
+    [
+     {
+      "notes": "keep it — mid-week disc offload",
+      "openChoice": "slot-cardio",
+      "sets": [],
+      "variant": "Walk with wife (recovery)"
+     }
+    ]
+   ],
+   "label": "Week 7 Wed - Walk (recovery)",
+   "week": 7
+  },
+  {
+   "dayOfWeek": 4,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Bench_Press_-_Medium_Grip",
+      "notes": "deload",
+      "rpe": 6.0,
+      "sets": [
+       {
+        "count": 2,
+        "load": {
+         "kind": "absolute",
+         "unit": "lb",
+         "value": 195.0
+        },
+        "reps": 5,
+        "type": "working"
+       }
+      ],
+      "variant": "Bench volume — light paused bench"
+     }
+    ],
+    [
+     {
+      "exercise": "Close-Grip_Barbell_Bench_Press",
+      "notes": "deload",
+      "rpe": 6.0,
+      "sets": [
+       {
+        "count": 3,
+        "load": {
+         "kind": "absolute",
+         "unit": "lb",
+         "value": 225.0
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Close-grip bench (straight bar, shoulder-width)"
+     }
+    ]
+   ],
+   "label": "Week 7 Thu - Press day (all volume)",
+   "week": 7
+  },
+  {
+   "dayOfWeek": 5,
+   "exercises": [
+    [
+     {
+      "exercise": "Barbell_Deadlift",
+      "notes": "explosive; 60-90s rest",
+      "rpe": 5.0,
+      "sets": [
+       {
+        "count": 4,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.575
+        },
+        "reps": 2,
+        "type": "working"
+       }
+      ],
+      "variant": "Deadlift — speed from floor (straight bar)"
+     }
+    ],
+    [
+     {
+      "exercise": "Barbell_Squat",
+      "notes": "deload",
+      "rpe": 5.0,
+      "sets": [
+       {
+        "count": 2,
+        "load": {
+         "kind": "percentOfGoal",
+         "value": 0.495
+        },
+        "reps": 3,
+        "type": "working"
+       }
+      ],
+      "variant": "Squat — paused (2s, comp stance)"
+     }
+    ]
+   ],
+   "label": "Week 7 Fri - Speed/hack",
+   "week": 7
+  }
+ ],
+ "goalMaxes": [],
+ "name": "Block 2",
+ "openChoiceExercises": [
+  {
+   "key": "slot-triceps",
+   "muscleGroup": "Triceps",
+   "name": "Triceps",
+   "suggestions": [
+    "Overhead Extension",
+    "Pushdown"
+   ]
+  },
+  {
+   "key": "slot-row",
+   "muscleGroup": "Middle Back",
+   "name": "Row",
+   "suggestions": [
+    "T-Bar Row",
+    "Dumbbell Incline Row"
+   ]
+  },
+  {
+   "key": "slot-cardio",
+   "muscleGroup": "Cardio",
+   "name": "Cardio",
+   "suggestions": []
+  },
+  {
+   "key": "slot-incline-press",
+   "muscleGroup": "Chest",
+   "name": "Incline press",
+   "suggestions": [
+    "Incline Bench Press",
+    "Incline Dumbbell Press"
+   ]
+  },
+  {
+   "key": "slot-upper-back",
+   "muscleGroup": "Lats",
+   "name": "Upper back",
+   "suggestions": [
+    "Lat Pulldown",
+    "Cable Row"
+   ]
+  },
+  {
+   "key": "slot-rear-delts",
+   "muscleGroup": "Shoulders",
+   "name": "Rear delts",
+   "suggestions": [
+    "Face Pull"
+   ]
+  },
+  {
+   "key": "slot-biceps",
+   "muscleGroup": "Biceps",
+   "name": "Biceps",
+   "suggestions": [
+    "Barbell Curl",
+    "Hammer Curl"
+   ]
+  },
+  {
+   "key": "slot-core",
+   "muscleGroup": "Abdominals",
+   "name": "Core",
+   "suggestions": [
+    "Ab Rollout",
+    "Hanging Leg Raise"
+   ]
+  }
+ ],
+ "weeks": 7
+}

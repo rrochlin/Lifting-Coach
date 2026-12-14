@@ -645,6 +645,18 @@ extension AppDatabase {
             }
         }
 
+        // A block the coach proposed, carried on the reply that proposed it
+        // (Roadmap 2.3). The program is JSON in `ProgramLoader`'s language;
+        // the lifter's decision is two columns beside it, so accepting or
+        // dismissing never rewrites the program. Additive.
+        migrator.registerMigration("v18_coachProposal") { db in
+            try db.alter(table: "coachMessage") { t in
+                t.add(column: "proposal", .text)
+                t.add(column: "proposalState", .text)
+                t.add(column: "proposalBlockId", .text)
+            }
+        }
+
         return migrator
     }
 }

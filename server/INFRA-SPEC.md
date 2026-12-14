@@ -1745,7 +1745,46 @@ would put a 6 pm Pacific session on the next day. `tests/program_fixture.py`
 loads the real `Block1.json` the way `ProgramLoader` does, so these are tested
 against the program that's actually on the phone.
 
-**Still to come in 2.3:** drafts (the coach proposing a program the lifter
-reviews and accepts — Roadmap 2.3), and threads tied to a block or workout
-(§13.6's `subject`).
+**Drafts — the coach proposes a block (2026-12-14)** — `server/proposals.py`,
+the `propose_block` tool. Built for "I dropped off my block in week 6: pick it
+up from there, adjusted, as a new block".
+
+- **The coach writes edits, not a program.** A 12-week block is ~100 KB of
+  JSON and a reply has 8,000 tokens inside 120 s, so the tool takes a source
+  block, a range of its weeks (renumbered from 1), and an ordered list of
+  changes — `scale_load`, `set_load`, `set_sets`, `set_rpe`, `set_notes`,
+  `replace_exercise`, `remove_exercise`, `add_exercise`, `add_day`,
+  `remove_day`, `insert_week`, `remove_week` — selected by `exercise_id`,
+  an optional variant substring, weeks and days. The server applies them to
+  the snapshot's copy and writes the program in `Block1.json`'s language.
+- **A change that matches nothing fails the call**, with the reason; the coach
+  reads it and calls again. Calling again replaces the turn's proposal.
+- **The summary is computed**: each main lift's top set per week at the weight
+  it resolves to (same rounding as the phone), so what the lifter reads can't
+  disagree with what Accept loads. Goal maxes change only when the coach is
+  asked to and the summary says so; the prompt tells it a goal is a target,
+  and to meet a detrained lifter with lower percentages instead.
+- **No new infrastructure.** The proposal rides in the reply, is cached with it
+  in the replies table (a 12-week program is well under DynamoDB's 400 KB
+  item) so a re-delivered reply carries the same proposal and id, and is
+  stored on the phone beside the message (`coachMessage.proposal`, migration
+  `v18_coachProposal`). Accepting loads it through `ProgramLoader` **under the
+  proposal's own id**, so a second accept replaces rather than duplicates.
+- **Offered only to a phone that says it can show one** — `capabilities:
+  ["blockProposals"]` in the payload. An older build is never handed a
+  proposal it would drop while the coach describes a button that isn't there.
+- **`ProgramLoader` grew three things for it**, all refusals rather than
+  guesses: `exerciseId` (an imported lift with no catalog slug — only a
+  program built from this phone's own backup can name one),
+  `percentOfAchieved`, and `defaultRestTimes`. An unknown load kind now throws
+  instead of loading as "no load".
+- **Tool rounds went from 6 to 10, with a deadline.** Redesigning a block reads
+  the plan week by week; past 70 s the coach gets one more round with tools
+  off (`tool_choice: none`), so the reply is written before the function's
+  120 s is up.
+- `tests/fixtures/proposed-program.json` is what the server writes and what
+  `CoachProposalTests.swift` loads — the contract between the two, pinned on
+  both sides.
+
+**Still to come:** threads tied to a block or workout (§13.6's `subject`).
 

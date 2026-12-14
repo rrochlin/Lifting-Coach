@@ -14,6 +14,9 @@ private struct CoachMessageRow: Codable, FetchableRecord, PersistableRecord {
     var inReplyTo: String?
     var conversationId: String?
     var memoryChanges: String?
+    var proposal: String?
+    var proposalState: String?
+    var proposalBlockId: String?
 
     init(_ message: CoachMessage) {
         id = message.id
@@ -25,6 +28,14 @@ private struct CoachMessageRow: Codable, FetchableRecord, PersistableRecord {
         memoryChanges = message.memoryChanges.isEmpty
             ? nil
             : (try? JSONEncoder().encode(message.memoryChanges)).flatMap { String(data: $0, encoding: .utf8) }
+        proposal = message.proposal
+            .flatMap { try? JSONEncoder().encode($0) }
+            .flatMap { String(data: $0, encoding: .utf8) }
+        switch message.proposal?.state {
+        case .accepted(let blockID): proposalState = "accepted"; proposalBlockId = blockID.uuidString
+        case .dismissed: proposalState = "dismissed"; proposalBlockId = nil
+        case .pending, nil: proposalState = nil; proposalBlockId = nil
+        }
         switch message.status {
         case .pending: status = "pending"; failure = nil
         case .sent: status = "sent"; failure = nil
@@ -41,10 +52,18 @@ private struct CoachMessageRow: Codable, FetchableRecord, PersistableRecord {
         let changes = memoryChanges
             .flatMap { $0.data(using: .utf8) }
             .flatMap { try? JSONDecoder().decode([CoachMemoryChange].self, from: $0) } ?? []
+        var decoded = proposal
+            .flatMap { $0.data(using: .utf8) }
+            .flatMap { try? JSONDecoder().decode(CoachProposal.self, from: $0) }
+        decoded?.state = switch (proposalState, proposalBlockId.flatMap(UUID.init(uuidString:))) {
+        case ("accepted", let block?): .accepted(blockID: block)
+        case ("dismissed", _): .dismissed
+        default: .pending
+        }
         return CoachMessage(
             id: id, role: CoachMessage.Role(rawValue: role) ?? .coach, text: text,
             createdAt: createdAt, status: resolved, inReplyTo: inReplyTo,
-            conversationID: conversationId, memoryChanges: changes
+            conversationID: conversationId, memoryChanges: changes, proposal: decoded
         )
     }
 }
@@ -192,6 +211,52 @@ public struct CoachStore: Sendable {
                 arguments: [messageID]
             )
         }
+    }
+
+    // MARK: Proposed blocks
+
+    /// Loads the block a reply proposed, starting on `startDate`, and records
+    /// that the lifter accepted it. Returns the new block's id.
+    ///
+    /// The block takes the proposal's own id, so accepting twice — a second
+    /// tap, or a crash between loading and recording — replaces the block
+    /// rather than making a second one (`PlanStore.save` replaces by id).
+    /// `ProgramLoader` refuses a program it can't load whole, and then
+    /// nothing is recorded.
+    @discardableResult
+    public func acceptProposal(
+        on messageID: String, for userID: UUID, startDate: Date, calendar: Calendar = .current
+    ) throws -> UUID {
+        guard let message = try database.writer.read({ try CoachMessageRow.fetchOne($0, key: messageID) })?.message,
+              let proposal = message.proposal
+        else { throw ProposalError.notFound }
+        if case .accepted(let blockID) = proposal.state { return blockID }
+        guard let blockID = proposal.blockID, let data = proposal.program.data(using: .utf8) else {
+            throw ProposalError.malformed
+        }
+        try ProgramLoader(database, calendar: calendar).load(data, for: userID, startDate: startDate, blockID: blockID)
+        try setProposalState(.accepted(blockID: blockID), on: messageID)
+        return blockID
+    }
+
+    /// Dismisses a proposal, or (`.pending`) brings a dismissed one back.
+    public func setProposalState(_ state: CoachProposal.State, on messageID: String) throws {
+        let (name, block): (String?, String?) = switch state {
+        case .pending: (nil, nil)
+        case .dismissed: ("dismissed", nil)
+        case .accepted(let id): ("accepted", id.uuidString)
+        }
+        try database.writer.write { db in
+            try db.execute(
+                sql: "UPDATE coachMessage SET proposalState = ?, proposalBlockId = ? WHERE id = ? AND proposal IS NOT NULL",
+                arguments: [name, block, messageID]
+            )
+        }
+    }
+
+    public enum ProposalError: Error, Equatable {
+        case notFound
+        case malformed
     }
 
     public func markFailed(_ messageID: String, reason: String) throws {

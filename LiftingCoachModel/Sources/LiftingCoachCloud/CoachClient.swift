@@ -42,12 +42,32 @@ public struct CoachClient: Sendable {
         public var text: String
     }
 
+    /// A block the coach proposed (Roadmap 2.3). `program` is JSON in
+    /// `ProgramLoader`'s language, passed through untouched.
+    public struct Proposal: Sendable, Equatable {
+        public var id: String
+        public var name: String
+        public var rationale: String
+        public var summary: [String]
+        public var sourceBlockID: String?
+        public var fromWeek: Int?
+        public var throughWeek: Int?
+        public var startDate: String?
+        public var program: Data
+    }
+
     public struct Reply: Sendable, Equatable {
         public var id: String
         public var text: String
         public var createdAt: Date
         public var memory: [MemoryChange]
+        public var proposal: Proposal?
     }
+
+    /// What this build can show, so the server only offers the coach tools
+    /// whose output the phone can do something with. An older build that
+    /// didn't send `blockProposals` is never handed a proposal it would drop.
+    public static let capabilities = ["blockProposals"]
 
     public enum Failure: Error, Equatable, LocalizedError {
         case signInRequired
@@ -90,6 +110,7 @@ public struct CoachClient: Sendable {
             "memory": memory.map { ["id": $0.id, "category": $0.category, "text": $0.text, "source": $0.source] },
             "today": today,
             "timeZone": timeZone,
+            "capabilities": Self.capabilities,
         ] as [String: Any])
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
@@ -139,6 +160,29 @@ public struct CoachClient: Sendable {
                 category: (change["category"] as? String) ?? "", text: (change["text"] as? String) ?? ""
             )
         }
-        return Reply(id: id, text: text, createdAt: created, memory: changes)
+        return Reply(id: id, text: text, createdAt: created, memory: changes,
+                     proposal: Self.proposal(from: body["proposal"]))
+    }
+
+    /// A malformed proposal is dropped rather than failing the reply: the
+    /// coach's words still arrive, and they say what it proposed.
+    static func proposal(from raw: Any?) -> Proposal? {
+        guard
+            let body = raw as? [String: Any],
+            let id = body["id"] as? String,
+            let name = body["name"] as? String,
+            let program = body["program"] as? [String: Any],
+            let data = try? JSONSerialization.data(withJSONObject: program, options: [.sortedKeys])
+        else { return nil }
+        return Proposal(
+            id: id, name: name,
+            rationale: (body["rationale"] as? String) ?? "",
+            summary: (body["summary"] as? [String]) ?? [],
+            sourceBlockID: body["sourceBlockId"] as? String,
+            fromWeek: body["fromWeek"] as? Int,
+            throughWeek: body["throughWeek"] as? Int,
+            startDate: body["startDate"] as? String,
+            program: data
+        )
     }
 }

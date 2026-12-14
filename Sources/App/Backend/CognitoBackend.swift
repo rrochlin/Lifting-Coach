@@ -191,6 +191,13 @@ actor CognitoBackend: BackendClient {
                     CoachMemoryChange.Operation(rawValue: change.op).map {
                         CoachMemoryChange(op: $0, id: change.id, category: change.category, text: change.text)
                     }
+                },
+                proposal: reply.proposal.map {
+                    CoachProposal(
+                        id: $0.id, name: $0.name, rationale: $0.rationale, summary: $0.summary,
+                        sourceBlockID: $0.sourceBlockID, fromWeek: $0.fromWeek, throughWeek: $0.throughWeek,
+                        startDate: $0.startDate, program: String(decoding: $0.program, as: UTF8.self)
+                    )
                 }
             )
         } catch CoachClient.Failure.signInRequired {

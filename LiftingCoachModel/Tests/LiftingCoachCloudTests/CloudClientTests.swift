@@ -344,5 +344,36 @@ struct CoachClientTests {
         #expect((payload["memory"] as? [[String: String]]) ==
             [["id": "p-1", "category": "constraints", "text": "Bad shoulder.", "source": "lifter"]])
     }
+
+    @Test("The phone says it can show a proposal, and one comes back with its program intact")
+    func proposalRoundTrip() async throws {
+        let program: [String: Any] = ["name": "Block 2", "weeks": 1, "goalMaxes": [], "openChoiceExercises": [],
+                                      "days": [["week": 1, "dayOfWeek": 1, "label": "Week 1 Mon", "exercises": []]]]
+        let transport = FakeTransport([(200, [:], json([
+            "messageId": "m-1",
+            "reply": ["id": "m-1-reply", "text": "Here's a block.", "createdAt": "2026-12-14T20:00:00Z", "memory": [],
+                      "proposal": ["id": "7C2E…", "name": "Block 2", "rationale": "Lighter start.",
+                                   "summary": ["1 weeks"], "sourceBlockId": "b1", "fromWeek": 6, "throughWeek": 12,
+                                   "startDate": "2026-12-21", "program": program]],
+        ]))])
+        let reply = try await send(transport)
+        let proposal = try #require(reply.proposal)
+        #expect(proposal.name == "Block 2" && proposal.fromWeek == 6 && proposal.startDate == "2026-12-21")
+        let decoded = try JSONSerialization.jsonObject(with: proposal.program) as? [String: Any]
+        #expect(decoded?["name"] as? String == "Block 2")
+        #expect((decoded?["days"] as? [[String: Any]])?.count == 1)
+        #expect(body(try #require(transport.sent.first))["capabilities"] as? [String] == ["blockProposals"])
+    }
+
+    @Test("A malformed proposal is dropped; the reply still arrives")
+    func malformedProposal() async throws {
+        let transport = FakeTransport([(200, [:], json([
+            "messageId": "m-1",
+            "reply": ["id": "m-1-reply", "text": "Hm.", "createdAt": "2026-12-14T20:00:00Z",
+                      "proposal": ["id": "x", "name": "No program"]],
+        ]))])
+        let reply = try await send(transport)
+        #expect(reply.text == "Hm." && reply.proposal == nil)
+    }
 }
 
