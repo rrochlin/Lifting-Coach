@@ -361,7 +361,7 @@ def test_the_system_prompt_states_the_rules_the_coach_must_keep() -> None:
     assert "achieved max" in prompt and "goal max" in prompt and "theoretical max" in prompt  # Tenet 6
     assert "never invent numbers" in prompt  # Tenet 10
     assert "say how current it is" in prompt  # Tenet 10: the log is a backup
-    assert "the only thing your tools can change; the log tools only read" in prompt  # §13.7, §14
+    assert "the only thing your tools can change; the log and plan tools only read" in prompt  # §13.7, §14
 
 
 def test_the_coach_is_told_the_lifters_date(world: handlers.CoachDeps) -> None:
