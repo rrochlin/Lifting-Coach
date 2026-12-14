@@ -116,6 +116,22 @@ final class CoachModel {
         onReplied()
     }
 
+    // MARK: Proposed blocks
+
+    /// Loads the block a reply proposed. The environment wraps this — it
+    /// knows the lifter, and what else has to hear that the plan changed.
+    func acceptProposal(on messageID: String, userID: UUID, startDate: Date) throws -> UUID {
+        defer { reload() }
+        return try store.acceptProposal(on: messageID, for: userID, startDate: startDate)
+    }
+
+    /// Dismissing is the lifter's decision too, so it's kept — and backed up.
+    func setProposalState(_ state: CoachProposal.State, on messageID: String) {
+        try? store.setProposalState(state, on: messageID)
+        reload()
+        onReplied()
+    }
+
     func consent() {
         UserDefaults.standard.set(true, forKey: Self.consentKey)
         hasConsented = true

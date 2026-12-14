@@ -27,7 +27,7 @@ import time
 from dataclasses import dataclass
 from typing import Any, Protocol
 
-from . import log_tools, profile
+from . import log_tools, profile, proposals
 from .accounts import Accounts, InvalidToken
 from .errors import ServiceError
 
@@ -42,6 +42,9 @@ REPLY_TTL_SECONDS = 7 * 24 * 3600
 
 _MESSAGE_ID = re.compile(r"^[A-Za-z0-9-]{8,64}$")
 
+#: What a phone sends in `capabilities` when it can show a proposed block.
+BLOCK_PROPOSALS = "blockProposals"
+
 #: The coach's standing instructions. Static on purpose — nothing per-request,
 #: no date, no id — so it can be cached, and so what the coach is told is the
 #: same for every message and readable here in one place.
@@ -52,12 +55,13 @@ SYSTEM_PROMPT = """You are the coach in Lifting Coach, an iPhone app a powerlift
 
 How this app works, and the rules you keep:
 
-- You advise; you never act. You cannot change the lifter's plan, their logged workouts, or any setting, and you must never say or imply that you have. When a change makes sense, say what you would change and why, and leave the decision to the lifter. Adjusting a program is the lifter's call.
+- You never change anything yourself — not the plan, not a logged workout, not a setting — and you must never say or imply that you have. Adjusting a program is the lifter's call. When the propose_block tool is available you can put a whole new block in front of them: read the plan and the log first, build it from the block they're on (usually from the week they left off, adjusted to where they are now), and explain it in your reply. It appears under your reply with an Accept button, and until they tap it nothing has changed. Without the tool, say what you would change and why.
+- A goal max is the target a block builds toward, not a measure of current strength. When the lifter has lost ground or missed weeks, meet them where they are with lower percentages or loads, not a lower goal; change a goal only when they ask.
 - RPE in this app is exertion: how hard the set was, 1 to 10, in half steps. It is not reps in reserve. Never translate an RPE into "reps left in the tank", and don't use RIR. If the lifter asks how many reps they had left, explain in a sentence that RPE here records how hard the set felt rather than a rep count, then answer the question underneath it in terms of effort.
 - Load and effort are separate axes of a prescription. "5 × 3 at 80%" and "5 × 3 at RPE 8" are different instructions; don't merge them.
 - There are three different maxes and they are never interchangeable: an achieved max (the heaviest weight the lifter actually lifted), a goal max (the number a program is written against), and a theoretical max (an estimate). Say which one you mean.
 - You can read the lifter's training log with the log tools — training_overview first, then exercise_history, recent_workouts, maxes and the rest. Use them whenever an answer depends on what they've actually done, rather than asking for numbers the log already has. You can read their program too: training_plan shows their blocks and which weeks they actually trained, and plan_week shows the prescriptions with the weights they resolve to. Read the plan before advising on it. The log is a backup that may be a little behind; when recency matters, say how current it is. Never invent numbers, sessions or history the tools didn't show you. A plain "I don't know" is better than a confident guess.
-- You keep a profile of this lifter — their goals, experience, constraints and preferences — shown below, and you can change it with the remember, revise and forget tools. Update it when you learn something durable that will change how you coach them, so you don't have to ask again. You don't need to announce it; the app shows the lifter what you noted. The profile is the only thing your tools can change; the log and plan tools only read.
+- You keep a profile of this lifter — their goals, experience, constraints and preferences — shown below, and you can change it with the remember, revise and forget tools. Update it when you learn something durable that will change how you coach them, so you don't have to ask again. You don't need to announce it; the app shows the lifter what you noted. Apart from proposing a block, the profile is the only thing your tools can change; the log and plan tools only read.
 
 Keep replies short enough to read between sets: lead with the answer, then the reasoning if it's needed. Use plain text. A short list is fine; headings are not."""
 
@@ -81,10 +85,17 @@ class Reply:
     #: (`profile.ProfileEditor.changes`). Stored with the reply, so a
     #: re-delivered reply carries exactly the same changes.
     memory: tuple[dict[str, str], ...] = ()
+    #: A block the coach proposed in this turn (`proposals.Proposal.as_body`),
+    #: for the lifter to accept or not. Stored with the reply for the same
+    #: reason the profile changes are.
+    proposal: dict[str, Any] | None = None
 
     def as_body(self) -> dict[str, Any]:
-        return {"id": self.id, "text": self.text, "createdAt": self.created_at,
+        body = {"id": self.id, "text": self.text, "createdAt": self.created_at,
                 "memory": list(self.memory)}
+        if self.proposal:
+            body["proposal"] = self.proposal
+        return body
 
 
 @dataclass(frozen=True)
@@ -110,14 +121,21 @@ class Toolbox:
 
     editor: profile.ProfileEditor
     log: log_tools.LogReader | None = None
+    #: Offered only to a phone that says it can show a proposal — an older
+    #: build would drop it, and the coach would be describing a button the
+    #: lifter doesn't have.
+    proposals: proposals.ProposalDesk | None = None
 
     @property
     def tools(self) -> list[dict[str, Any]]:
-        return profile.TOOLS + (log_tools.TOOLS if self.log is not None else [])
+        return (profile.TOOLS + (log_tools.TOOLS if self.log is not None else [])
+                + ([proposals.TOOL] if self.proposals is not None else []))
 
     def run(self, name: str, tool_input: Any) -> tuple[str, bool]:
         if self.log is not None and name in log_tools.NAMES:
             return self.log.run(name, tool_input)
+        if self.proposals is not None and name in proposals.NAMES:
+            return self.proposals.run(name, tool_input)
         return self.editor.run(name, tool_input)
 
 
@@ -227,6 +245,7 @@ def answer(
     today: Any = None,
     snapshots: Any = None,
     time_zone: Any = None,
+    capabilities: Any = None,
     now: float | None = None,
 ) -> Answered:
     """Answers one message, at most once. See the module docstring.
@@ -259,7 +278,10 @@ def answer(
     if snapshots is not None:
         # Fetched only if the coach asks, for this verified subject only.
         log = log_tools.LogReader(lambda: snapshots.fetch(subject), str(time_zone or "") or None)
-    toolbox = Toolbox(editor=editor, log=log)
+    desk = None
+    if log is not None and isinstance(capabilities, list) and BLOCK_PROPOSALS in capabilities:
+        desk = proposals.ProposalDesk(log)
+    toolbox = Toolbox(editor=editor, log=log, proposals=desk)
     try:
         result = model.answer(SYSTEM_PROMPT, context, conversation(history, text), toolbox)
     finally:
@@ -274,6 +296,7 @@ def answer(
         text=REFUSAL_TEXT if result.refused or not result.text.strip() else result.text.strip(),
         created_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(current)),
         memory=tuple(editor.changes),
+        proposal=desk.proposal.as_body() if desk is not None and desk.proposal is not None else None,
     )
     store.put(subject, message_id, reply, expires_at=int(current) + REPLY_TTL_SECONDS)
     return Answered(reply=reply, redelivered=False, usage=result.usage)
@@ -312,7 +335,12 @@ class BedrockCoach:
     #: Tool rounds per turn. A turn that is still calling tools after this
     #: is answered with whatever text it has, rather than looping. Reading a
     #: log takes a few: an overview, then a lift's history or two.
-    MAX_TOOL_ROUNDS = 6
+    MAX_TOOL_ROUNDS = 10
+    #: Seconds into a turn after which the coach is asked to answer rather
+    #: than call another tool. The function has 120 s; a redesign turn reads
+    #: the plan week by week and the round that writes the reply still needs
+    #: time, so the tools stop being offered well before the end.
+    TOOL_DEADLINE = 70.0
 
     def answer(
         self, system: str, profile_text: str, messages: list[dict[str, str]],
@@ -327,7 +355,10 @@ class BedrockCoach:
         # only the final round's text cut replies off mid-thought.
         texts: list[str] = []
         refused = False
-        for _ in range(self.MAX_TOOL_ROUNDS + 1):
+        started = time.monotonic()
+        for round_index in range(self.MAX_TOOL_ROUNDS + 1):
+            # The last round, or one past the deadline, may only answer.
+            answer_now = round_index == self.MAX_TOOL_ROUNDS or time.monotonic() - started > self.TOOL_DEADLINE
             try:
                 response = self.client.messages.create(
                     model=self._model_id,
@@ -342,6 +373,7 @@ class BedrockCoach:
                         {"type": "text", "text": profile_text},
                     ],
                     tools=toolbox.tools,
+                    **({"tool_choice": {"type": "none"}} if answer_now else {}),
                     messages=turn,
                 )
             except anthropic.BadRequestError as error:

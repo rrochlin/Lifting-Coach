@@ -33,11 +33,14 @@ public struct CoachMessage: Identifiable, Hashable, Sendable {
     public var conversationID: String?
     /// On a reply: what it changed in the lifter profile.
     public var memoryChanges: [CoachMemoryChange]
+    /// On a reply: a block the coach proposed, if it did.
+    public var proposal: CoachProposal?
 
     public init(
         id: String, role: Role, text: String, createdAt: Date,
         status: Status = .sent, inReplyTo: String? = nil,
-        conversationID: String? = nil, memoryChanges: [CoachMemoryChange] = []
+        conversationID: String? = nil, memoryChanges: [CoachMemoryChange] = [],
+        proposal: CoachProposal? = nil
     ) {
         self.id = id
         self.role = role
@@ -47,6 +50,7 @@ public struct CoachMessage: Identifiable, Hashable, Sendable {
         self.inReplyTo = inReplyTo
         self.conversationID = conversationID
         self.memoryChanges = memoryChanges
+        self.proposal = proposal
     }
 
     /// The longest message the server accepts (`coach.MESSAGE_LIMIT`).

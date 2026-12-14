@@ -8,7 +8,14 @@ import LiftingCoachModel
 /// requirements along the same line.
 struct WorkoutPlannerView: View {
     @Environment(AppEnvironment.self) private var environment
+    /// A block to open — handed over by the Coach tab when a proposal is
+    /// accepted, and cleared once it's on screen.
+    @Binding var pendingBlock: UUID?
     @State private var model: PlannerModel?
+
+    init(pendingBlock: Binding<UUID?> = .constant(nil)) {
+        _pendingBlock = pendingBlock
+    }
     @State private var isCreatingBlock = false
 
     var body: some View {
@@ -23,12 +30,24 @@ struct WorkoutPlannerView: View {
             .navigationTitle("Plan")
             .toolbar { toolbar }
         }
-        .task { setUpIfNeeded() }
+        .task {
+            setUpIfNeeded()
+            openPendingBlock()
+        }
+        .onChange(of: pendingBlock) { _, _ in openPendingBlock() }
         .sheet(isPresented: $isCreatingBlock) {
             NewBlockSheet { start, weeks, notes in
                 model?.createBlock(startDate: start, weeks: weeks, notes: notes)
             }
         }
+    }
+
+    private func openPendingBlock() {
+        guard let id = pendingBlock, let model else { return }
+        // Re-read first: the block was written from another tab a moment ago.
+        model.load()
+        model.select(blockID: id)
+        pendingBlock = nil
     }
 
     private func setUpIfNeeded() {

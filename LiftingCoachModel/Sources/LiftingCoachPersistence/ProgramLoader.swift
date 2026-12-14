@@ -55,11 +55,17 @@ public struct ProgramLoader {
     /// The file is date-free (week/dayOfWeek only); dates materialize as
     /// `startDate + (week-1)*7 + (dayOfWeek-1)` days, so the program's weekly
     /// shape is preserved wherever the block starts.
+    ///
+    /// `blockID` names the block, for a caller that has to be able to load the
+    /// same program twice without making two: a proposal the coach made is
+    /// accepted under the proposal's own id, so a second accept replaces
+    /// (`PlanStore.save` replaces by id).
     @discardableResult
     public func load(
         _ data: Data,
         for userId: UUID,
-        startDate: Date
+        startDate: Date,
+        blockID: UUID = UUID()
     ) throws -> Result {
         let file = try JSONDecoder().decode(ProgramFile.self, from: data)
         let start = calendar.startOfDay(for: startDate)
@@ -84,7 +90,7 @@ public struct ProgramLoader {
                 var planned: [PlannedExercise] = []
                 for entry in group {
                     let exercise = try resolve(entry, openSlots: openSlots, in: exercises)
-                    let sets = entry.sets.map { set -> PlannedSet in
+                    let sets = try entry.sets.map { set -> PlannedSet in
                         // Sets prescribed, not rows written — a `count: 4` row
                         // is four sets, and the count this reports is checked
                         // against the source spreadsheet.
@@ -93,7 +99,7 @@ public struct ProgramLoader {
                             count: set.count ?? 1,
                             reps: set.reps,
                             type: set.type.flatMap(SetType.init(rawValue:)),
-                            load: load(set.load),
+                            load: try load(set.load),
                             effort: set.rpe.map { EffortTarget(rpe: $0) },
                             restTime: set.restTime,
                             notes: set.notes
@@ -127,10 +133,12 @@ public struct ProgramLoader {
 
         let end = calendar.date(byAdding: .day, value: file.weeks * 7 - 1, to: start)
         let block = WorkoutBlock(
+            id: blockID,
             program: program,
             startDate: start,
             endDate: end,
-            notes: file.name
+            notes: file.name,
+            defaultRestTimes: try restDefaults(file.defaultRestTimes)
         )
 
         try PlanStore(database, calendar: calendar).save(block, userId: userId)
@@ -189,6 +197,16 @@ public struct ProgramLoader {
             guard let slot = openSlots[key] else { throw LoadError.unknownOpenChoice(key) }
             return slot
         }
+        // A lift this database made itself — an imported name with no catalog
+        // slug. Only a program built from this database can name one (a coach
+        // proposal is built from this phone's own backup), and it has to be
+        // there and be a real movement, not an open slot.
+        if let id = entry.exerciseId {
+            guard let exercise = try store.fetch(id: id), !exercise.isOpenChoice else {
+                throw LoadError.unknownExerciseID(id)
+            }
+            return exercise
+        }
         guard let slug = entry.exercise else { throw LoadError.exerciseNotNamed }
         // No fallback and no fuzzy lookup: a slug that isn't in the catalog is a
         // mistake in the program file, and silently dropping the exercise would
@@ -237,16 +255,30 @@ public struct ProgramLoader {
 
     // MARK: Mapping
 
-    private func load(_ load: ProgramFile.Load?) -> LoadPrescription? {
+    /// An unknown kind throws: loading it as "no load" would be a plan that
+    /// looks complete while missing the one number the set is about.
+    private func load(_ load: ProgramFile.Load?) throws -> LoadPrescription? {
         guard let load else { return nil }
         switch load.kind {
         case "absolute":
             return .absolute(Measurement(value: load.value, unit: unit(load.unit ?? "lb")))
         case "percentOfGoal":
             return .percentOf(load.value, of: .goal)
+        case "percentOfAchieved":
+            return .percentOf(load.value, of: .achieved)
         default:
-            return nil
+            throw LoadError.unknownLoadKind(load.kind)
         }
+    }
+
+    private func restDefaults(_ raw: [String: Int]?) throws -> [SetType: Int]? {
+        guard let raw, !raw.isEmpty else { return nil }
+        var out: [SetType: Int] = [:]
+        for (key, seconds) in raw {
+            guard let type = SetType(rawValue: key) else { throw LoadError.unknownSetType(key) }
+            out[type] = seconds
+        }
+        return out
     }
 
     private func unit(_ symbol: String) -> UnitMass {
@@ -261,6 +293,11 @@ public struct ProgramLoader {
         case unknownOpenChoice(String)
         /// An entry names neither an exercise nor an open slot.
         case exerciseNotNamed
+        /// An `exerciseId` this database doesn't have, or that is an open slot.
+        case unknownExerciseID(Int)
+        /// A load kind this loader doesn't know.
+        case unknownLoadKind(String)
+        case unknownSetType(String)
     }
 }
 
@@ -276,6 +313,9 @@ private struct ProgramFile: Decodable {
     var goalMaxes: [GoalMaxEntry]
     var openChoiceExercises: [OpenChoiceExercise]
     var days: [Day]
+    /// Seconds per set type (`warmup`/`working`/`drop`), the block's
+    /// fallback rest. Absent in the bundled program.
+    var defaultRestTimes: [String: Int]?
 
     struct GoalMaxEntry: Decodable {
         var weight: Double
@@ -306,6 +346,9 @@ private struct ProgramFile: Decodable {
     struct Exercise: Decodable {
         /// A catalog slug. Mutually exclusive with `openChoice`.
         var exercise: String?
+        /// An exercise row id, for a lift with no catalog slug. Only a program
+        /// built from this database's own backup carries one.
+        var exerciseId: Int?
         /// An open slot's key. Mutually exclusive with `exercise`.
         var openChoice: String?
         /// The program's own wording for this slot.

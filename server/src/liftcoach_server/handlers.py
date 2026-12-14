@@ -332,6 +332,7 @@ def coach_reply(event: Event, context: Any = None) -> dict[str, Any]:
             today=payload.get("today"),
             snapshots=_coach_deps.snapshots,
             time_zone=payload.get("timeZone"),
+            capabilities=payload.get("capabilities"),
         )
     except accounts.InvalidToken as refusal:
         print(f"coach refused: {refusal.message}")
@@ -348,5 +349,6 @@ def coach_reply(event: Event, context: Any = None) -> dict[str, Any]:
         f"coach answered {message_id} in {time.monotonic() - started:.1f}s"
         f" redelivered={answered.redelivered} usage={answered.usage}"
         f" profileChanges={len(answered.reply.memory)}"
+        f" proposal={bool(answered.reply.proposal)}"
     )
     return {"messageId": message_id, "reply": answered.reply.as_body()}

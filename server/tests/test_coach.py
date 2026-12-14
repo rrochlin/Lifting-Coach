@@ -296,10 +296,28 @@ def test_a_bad_tool_call_is_answered_with_an_error_the_coach_can_read() -> None:
 
 
 def test_a_turn_that_keeps_calling_tools_is_cut_off() -> None:
-    rounds = [tool_use(("remember", {"category": "notes", "text": f"n{n}"})) for n in range(10)]
+    rounds = [tool_use(("remember", {"category": "notes", "text": f"n{n}"}))
+              for n in range(BedrockCoach.MAX_TOOL_ROUNDS + 1)]
     messages = FakeMessages(*rounds)
     run(messages)
     assert len(messages.requests) == BedrockCoach.MAX_TOOL_ROUNDS + 1
+    # Only the last round is told to answer instead of calling another tool.
+    assert [r.get("tool_choice") for r in messages.requests[:-1]] == [None] * BedrockCoach.MAX_TOOL_ROUNDS
+    assert messages.requests[-1]["tool_choice"] == {"type": "none"}
+
+
+def test_past_the_deadline_the_coach_is_asked_to_answer(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The function has 120 s. A turn still reading the plan at 70 s gets one
+    more round, with tools off, so the reply is written before it's killed."""
+    clock = iter([0.0, 10.0, 20.0, BedrockCoach.TOOL_DEADLINE + 1])
+    monkeypatch.setattr(coach.time, "monotonic", lambda: next(clock))
+    messages = FakeMessages(
+        tool_use(("remember", {"category": "notes", "text": "a"})),
+        tool_use(("remember", {"category": "notes", "text": "b"})),
+        response(),
+    )
+    run(messages)
+    assert [r.get("tool_choice") for r in messages.requests] == [None, None, {"type": "none"}]
 
 
 def test_a_refusal_stop_is_reported() -> None:
@@ -362,6 +380,8 @@ def test_the_system_prompt_states_the_rules_the_coach_must_keep() -> None:
     assert "never invent numbers" in prompt  # Tenet 10
     assert "say how current it is" in prompt  # Tenet 10: the log is a backup
     assert "the only thing your tools can change; the log and plan tools only read" in prompt  # §13.7, §14
+    assert "until they tap it nothing has changed" in prompt  # Tenet 1: a proposal is not a change
+    assert "not a lower goal" in prompt  # Tenet 6: a goal is a target, not current strength
 
 
 def test_the_coach_is_told_the_lifters_date(world: handlers.CoachDeps) -> None:

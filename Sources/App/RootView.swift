@@ -18,6 +18,8 @@ struct RootView: View {
     /// A request to end the open workout, handed over the same way — see
     /// `PendingWorkoutEnd`.
     @State private var pendingEnd: PendingWorkoutEnd?
+    /// A block to open on the Plan tab — one just accepted from the coach.
+    @State private var pendingPlanBlock: UUID?
     /// The workout that's started and not ended, if any. Drives the Workout
     /// tab's LIVE badge and the idle question (#32): an accidental start used
     /// to be visible only on Home's card, and a forgotten one stayed open
@@ -128,13 +130,16 @@ struct RootView: View {
             // from anywhere in the app.
             .badge(openWorkout == nil ? nil : Text("LIVE"))
             Tab("Plan", systemImage: "calendar.badge.clock", value: RootTab.plan) {
-                WorkoutPlannerView()
+                WorkoutPlannerView(pendingBlock: $pendingPlanBlock)
             }
             Tab("History", systemImage: "clock.arrow.circlepath", value: RootTab.history) {
                 WorkoutHistoryView()
             }
             Tab("Coach", systemImage: "bubble.left.and.text.bubble.right", value: RootTab.coach) {
-                CoachView()
+                CoachView(onOpenBlock: { block in
+                    pendingPlanBlock = block
+                    selection = .plan
+                })
             }
             // Replies that landed while you were elsewhere.
             .badge(environment.coach.unread)

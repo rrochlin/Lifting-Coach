@@ -11,12 +11,22 @@ import SwiftUI
 /// badges the tab.
 struct CoachView: View {
     @Environment(AppEnvironment.self) private var environment
+    /// Shows a block on the Plan tab — after accepting a proposal, or from an
+    /// accepted one's card.
+    let onOpenBlock: (UUID) -> Void
     @State private var draft = ""
+    /// The reply whose proposed block is being reviewed.
+    @State private var reviewing: CoachMessage?
     @FocusState private var composing: Bool
     @State private var isShowingConversations = false
     @State private var isShowingProfile = false
 
     private var coach: CoachModel { environment.coach }
+
+    // Explicit, because the private state makes the memberwise one private.
+    init(onOpenBlock: @escaping (UUID) -> Void = { _ in }) {
+        self.onOpenBlock = onOpenBlock
+    }
 
     var body: some View {
         NavigationStack {
@@ -51,6 +61,15 @@ struct CoachView: View {
                 }
             }
             .sheet(isPresented: $isShowingConversations) { CoachConversationList() }
+            .sheet(item: $reviewing) { message in
+                if let proposal = message.proposal {
+                    ProposalReviewSheet(proposal: proposal) { start in
+                        let block = try environment.acceptCoachProposal(on: message.id, startDate: start)
+                        reviewing = nil
+                        onOpenBlock(block)
+                    }
+                }
+            }
             .sheet(isPresented: $isShowingProfile) { CoachProfileView() }
             #if DEBUG
             .onAppear {
@@ -83,8 +102,19 @@ struct CoachView: View {
                         emptyState
                     }
                     ForEach(coach.messages) { message in
-                        CoachBubble(message: message, stopped: coach.stopped) {
-                            coach.retry(message.id)
+                        VStack(alignment: .leading, spacing: 8) {
+                            CoachBubble(message: message, stopped: coach.stopped) {
+                                coach.retry(message.id)
+                            }
+                            if let proposal = message.proposal {
+                                ProposalCard(
+                                    proposal: proposal,
+                                    onReview: { reviewing = message },
+                                    onDismiss: { coach.setProposalState(.dismissed, on: message.id) },
+                                    onRestore: { coach.setProposalState(.pending, on: message.id) },
+                                    onOpen: onOpenBlock
+                                )
+                            }
                         }
                         .id(message.id)
                     }
@@ -121,7 +151,7 @@ struct CoachView: View {
                 .font(Theme.heading)
                 .foregroundStyle(Theme.ink)
             Text(coach.memory.isEmpty
-                 ? "Programming, technique, recovery, how a block is going. The coach can read your training log, and learns your goals and history as you talk."
+                 ? "Programming, technique, recovery, how a block is going. The coach reads your training log and your plan, learns your goals and history as you talk, and can propose a new block for you to accept."
                  : "A fresh conversation. The coach still knows your profile — tap the card icon to see what's in it.")
                 .font(Theme.caption)
                 .foregroundStyle(Theme.inkMuted)
@@ -339,7 +369,7 @@ struct CoachConsentView: View {
                 Text("Your messages are answered by Claude, an AI model from Anthropic, run through Amazon Web Services. The coach reads your training log to answer, and keeps notes about you — your goals, experience and constraints — which you can see and change at any time. Conversations and notes are saved on this phone and backed up with your training log.")
                     .font(Theme.caption)
                     .foregroundStyle(Theme.inkMuted)
-                Text("The coach gives advice. It never changes your plan or your log.")
+                Text("The coach gives advice and can propose a new training block. Nothing changes unless you accept it, and it never touches your log.")
                     .font(Theme.caption)
                     .foregroundStyle(Theme.inkMuted)
             }

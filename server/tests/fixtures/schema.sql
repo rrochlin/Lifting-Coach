@@ -1,4 +1,4 @@
--- The app's database schema at v17_coachConversationsAndMemory, dumped from a
+-- The app's database schema at v18_coachProposal, dumped from a
 -- fresh install. Regenerate when a migration lands (test_log_tools pins it):
 --   sqlite3 <app db.sqlite> .schema > this file, plus the grdb_migrations rows.
 CREATE TABLE grdb_migrations (identifier TEXT NOT NULL PRIMARY KEY);
@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS "exerciseUnitPreference" ("rowid" INTEGER PRIMARY KEY
 CREATE TABLE IF NOT EXISTS "exerciseStats" ("rowid" INTEGER PRIMARY KEY AUTOINCREMENT, "userId" TEXT NOT NULL REFERENCES "user"("id") ON DELETE CASCADE, "exerciseId" INTEGER NOT NULL REFERENCES "exercise"("id") ON DELETE CASCADE, "sessionCount" INTEGER NOT NULL, "setCount" INTEGER NOT NULL, "lastPerformed" DATETIME, "heaviestValue" DOUBLE, "heaviestUnit" TEXT, UNIQUE ("userId", "exerciseId"));
 CREATE UNIQUE INDEX "user_on_cognitoSub" ON "user"("cognitoSub");
 CREATE TABLE IF NOT EXISTS "exerciseTrackingPreference" ("rowid" INTEGER PRIMARY KEY AUTOINCREMENT, "userId" TEXT NOT NULL REFERENCES "user"("id") ON DELETE CASCADE, "exerciseId" INTEGER NOT NULL REFERENCES "exercise"("id") ON DELETE CASCADE, "tracking" TEXT NOT NULL, UNIQUE ("userId", "exerciseId"));
-CREATE TABLE IF NOT EXISTS "coachMessage" ("id" TEXT PRIMARY KEY NOT NULL, "role" TEXT NOT NULL, "text" TEXT NOT NULL, "createdAt" DATETIME NOT NULL, "status" TEXT NOT NULL, "failure" TEXT, "inReplyTo" TEXT, "conversationId" TEXT REFERENCES "coachConversation"("id") ON DELETE CASCADE, "memoryChanges" TEXT);
+CREATE TABLE IF NOT EXISTS "coachMessage" ("id" TEXT PRIMARY KEY NOT NULL, "role" TEXT NOT NULL, "text" TEXT NOT NULL, "createdAt" DATETIME NOT NULL, "status" TEXT NOT NULL, "failure" TEXT, "inReplyTo" TEXT, "conversationId" TEXT REFERENCES "coachConversation"("id") ON DELETE CASCADE, "memoryChanges" TEXT, "proposal" TEXT, "proposalState" TEXT, "proposalBlockId" TEXT);
 CREATE INDEX "coachMessage_on_createdAt" ON "coachMessage"("createdAt");
 CREATE TABLE IF NOT EXISTS "coachConversation" ("id" TEXT PRIMARY KEY NOT NULL, "title" TEXT NOT NULL, "createdAt" DATETIME NOT NULL, "updatedAt" DATETIME NOT NULL, "subject" TEXT);
 CREATE INDEX "coachMessage_on_conversation" ON "coachMessage"("conversationId");
@@ -47,3 +47,4 @@ INSERT INTO grdb_migrations VALUES('v14_cognitoSub');
 INSERT INTO grdb_migrations VALUES('v15_exerciseTrackingPreference');
 INSERT INTO grdb_migrations VALUES('v16_coachMessage');
 INSERT INTO grdb_migrations VALUES('v17_coachConversationsAndMemory');
+INSERT INTO grdb_migrations VALUES('v18_coachProposal');

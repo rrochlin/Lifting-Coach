@@ -126,6 +126,7 @@ class LogReader:
         # turn and not at all on a turn that never asks.
         self._load = snapshot if callable(snapshot) else (lambda: snapshot)
         self._loaded = False
+        self._failure = ""
         self._snapshot: LogSnapshot | None = None
         try:
             self._zone = ZoneInfo(time_zone) if time_zone else datetime.UTC
@@ -140,14 +141,17 @@ class LogReader:
             self._connection.close()
             self._connection = None
 
-    def run(self, name: str, tool_input: Any) -> tuple[str, bool]:
-        """`(result text, is_error)` for one tool call."""
+    def ensure(self) -> tuple[str, bool] | None:
+        """Fetches the snapshot on first use. `None` when it's readable, else
+        the `(text, is_error)` answer every tool gives instead."""
         if not self._loaded:
             self._loaded = True
             try:
                 self._snapshot = self._load()
             except Exception as error:
-                return f"Couldn't fetch the log right now ({type(error).__name__}). Say so; don't guess.", True
+                self._failure = f"Couldn't fetch the log right now ({type(error).__name__}). Say so; don't guess."
+        if self._failure:
+            return self._failure, True
         if self._snapshot is None:
             return ("The lifter hasn't backed up their log yet, so there's nothing to read. "
                     "Ask them, or suggest signing in so the app can back it up."), False
@@ -155,6 +159,18 @@ class LogReader:
             return ("Their log comes from a newer version of the app than this coach understands, so "
                     "reading it could give wrong numbers. Say you can't read it right now rather than "
                     f"guess. ({self._snapshot.problem})"), False
+        return None
+
+    @property
+    def as_of(self) -> str:
+        """The snapshot's upload time, in the lifter's zone."""
+        assert self._snapshot is not None
+        return self._local(self._snapshot.uploaded_at, with_time=True)
+
+    def run(self, name: str, tool_input: Any) -> tuple[str, bool]:
+        """`(result text, is_error)` for one tool call."""
+        if (unavailable := self.ensure()) is not None:
+            return unavailable
         args = tool_input if isinstance(tool_input, dict) else {}
         try:
             body = getattr(self, f"_{name}")(args) if name in NAMES else None
@@ -164,7 +180,7 @@ class LogReader:
             return f"Unknown tool {name!r}.", True
         limit = plan_tools.OUTPUT_LIMIT if name in plan_tools.NAMES else OUTPUT_LIMIT
         return self._bounded(
-            f"Log as of {self._local(self._snapshot.uploaded_at, with_time=True)}.\n\n{body}", limit
+            f"Log as of {self.as_of}.\n\n{body}", limit
         ), False
 
     # ── Queries ──────────────────────────────────────────────────────────────
@@ -355,6 +371,14 @@ class LogReader:
     # ── The plan ─────────────────────────────────────────────────────────────
 
     @property
+    def db(self) -> sqlite3.Connection:
+        """The open, read-only snapshot. Call `ensure()` first."""
+        return self._db
+
+    def plan_source(self) -> plan_tools.PlanSource:
+        return plan_tools.PlanSource(self._db, self._local_date)
+
+    @property
     def _plan(self) -> plan_tools.PlanTools:
         return plan_tools.PlanTools(self._db, self._local_date, self._today(), self._logged_on)
 
@@ -363,6 +387,9 @@ class LogReader:
 
     def _plan_week(self, args: dict[str, Any]) -> str:
         return self._plan.plan_week(args)
+
+    def today(self) -> datetime.date:
+        return self._today()
 
     def _today(self) -> datetime.date:
         return (self.now or datetime.datetime.now(datetime.UTC)).astimezone(self._zone).date()

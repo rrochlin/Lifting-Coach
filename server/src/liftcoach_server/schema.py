@@ -87,6 +87,7 @@ KNOWN_MIGRATIONS: tuple[str, ...] = (
     "v15_exerciseTrackingPreference",
     "v16_coachMessage",
     "v17_coachConversationsAndMemory",
+    "v18_coachProposal",
 )
 
 
