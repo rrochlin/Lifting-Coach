@@ -111,10 +111,41 @@ final class PlannerModel {
     /// load mode menu is where that's chosen), while a weight the app *derives*
     /// — 72% of a 495 lb goal — reads in whatever the lifter asked to read in.
     func resolvedWeight(for load: LoadPrescription, exercise: Exercise) -> Measurement<UnitMass>? {
+        Self.resolvedWeight(for: load, exercise: exercise, user: user)
+    }
+
+    /// The same, for a caller holding a `User` rather than the model — the
+    /// PDF export, which must read exactly what the screen reads.
+    nonisolated static func resolvedWeight(
+        for load: LoadPrescription, exercise: Exercise, user: User?
+    ) -> Measurement<UnitMass>? {
         // Absolute loads don't need the lifter at all, so resolve through the
         // prescription rather than gating everything behind an optional User.
         let weight = load.resolvedWeight { reference in user?.max(reference, for: exercise.id) }
         return weight?.expressed(in: user?.preferredUnit ?? .pounds)
+    }
+
+    /// The selected block as a `PlanReport` — what Plan's share button turns
+    /// into a PDF. Everything it reads is copied in, so the report holds no
+    /// reference back to this model.
+    func report() -> PlanReport? {
+        guard let block = selectedBlock else { return nil }
+        let user = user
+        let unit = user?.preferredUnit ?? .pounds
+        var logs: [Date: BlockCompletion.DayLog] = [:]
+        for day in programmedWeeks.flatMap(\.days) {
+            logs[day] = dayLog(on: day)
+        }
+        return PlanReport(
+            block: block,
+            calendar: calendar,
+            resolve: { load, exercise in Self.resolvedWeight(for: load, exercise: exercise, user: user) },
+            maxes: { exercise in
+                (user?.max(.goal, for: exercise.id)?.expressed(in: unit),
+                 user?.max(.achieved, for: exercise.id)?.expressed(in: unit))
+            },
+            log: { logs[$0] }
+        )
     }
 
     /// Rest a planned set resolves to: its own value, then the selected block's
