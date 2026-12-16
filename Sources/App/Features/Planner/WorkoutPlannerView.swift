@@ -12,11 +12,14 @@ struct WorkoutPlannerView: View {
     /// accepted, and cleared once it's on screen.
     @Binding var pendingBlock: UUID?
     @State private var model: PlannerModel?
+    @State private var isCreatingBlock = false
+    /// The block as a PDF, on its way to the share sheet.
+    @State private var sharedPlan: SharedFile?
+    @State private var shareFailure: String?
 
     init(pendingBlock: Binding<UUID?> = .constant(nil)) {
         _pendingBlock = pendingBlock
     }
-    @State private var isCreatingBlock = false
 
     var body: some View {
         NavigationStack {
@@ -35,6 +38,17 @@ struct WorkoutPlannerView: View {
             openPendingBlock()
         }
         .onChange(of: pendingBlock) { _, _ in openPendingBlock() }
+        .sheet(item: $sharedPlan) { file in
+            ShareSheet(url: file.url)
+        }
+        .alert("Couldn't make the PDF", isPresented: Binding(
+            get: { shareFailure != nil },
+            set: { if !$0 { shareFailure = nil } }
+        )) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(shareFailure ?? "")
+        }
         .sheet(isPresented: $isCreatingBlock) {
             NewBlockSheet { start, weeks, notes in
                 model?.createBlock(startDate: start, weeks: weeks, notes: notes)
@@ -87,8 +101,27 @@ struct WorkoutPlannerView: View {
         }
     }
 
+    /// The selected block, written out for reading and critique — every
+    /// day's prescription at the weights this screen shows, nothing to fill in.
+    private func sharePlan() {
+        guard let report = model?.report() else { return }
+        do {
+            sharedPlan = SharedFile(url: try PlanPDF.write(report))
+        } catch {
+            shareFailure = error.localizedDescription
+        }
+    }
+
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
+        if model?.selectedBlock != nil {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(action: sharePlan) {
+                    Image(systemName: "square.and.arrow.up")
+                }
+                .accessibilityLabel("Share plan as PDF")
+            }
+        }
         ToolbarItem(placement: .primaryAction) {
             Menu {
                 Button("New Block", systemImage: "plus") { isCreatingBlock = true }
